@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Restore executable bits
+        run: chmod +x telegram-lead-alert-bot run.sh scripts/build_zipapp.py
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -45,7 +47,7 @@ jobs:
       - name: Build single-file executable (.pyz)
         run: python scripts/build_zipapp.py
       - name: Smoke-test built .pyz
-        run: ./dist/telegram-lead-alert-bot.pyz demo
+        run: python dist/telegram-lead-alert-bot.pyz demo
       - name: Create GitHub Release with .pyz attached
         env:
           GH_TOKEN: ${{ github.token }}
