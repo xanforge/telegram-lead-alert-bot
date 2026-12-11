@@ -1,0 +1,37 @@
+name: Demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    name: Run demo on GitHub Actions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run demo (executable launcher)
+        shell: bash
+        run: |
+          ./telegram-lead-alert-bot demo | tee demo-output.txt
+      - name: Build and run single-file .pyz
+        shell: bash
+        run: |
+          python scripts/build_zipapp.py
+          ./dist/telegram-lead-alert-bot.pyz --help
+      - name: Publish demo summary
+        shell: bash
+        run: |
+          {
+            echo "## Telegram Lead & Alert Bot — demo run"
+            echo ""
+            echo '```text'
+            cat demo-output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
