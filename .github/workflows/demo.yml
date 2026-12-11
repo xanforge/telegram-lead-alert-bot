@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Restore executable bits
+        run: chmod +x telegram-lead-alert-bot run.sh scripts/build_zipapp.py
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -24,7 +26,7 @@ jobs:
         shell: bash
         run: |
           python scripts/build_zipapp.py
-          ./dist/telegram-lead-alert-bot.pyz --help
+          python dist/telegram-lead-alert-bot.pyz --help
       - name: Publish demo summary
         shell: bash
         run: |
