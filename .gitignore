@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.pyz
+.venv/
+venv/
+
+# Secrets & local data — never commit these
+.env
+*.db
+*.sqlite3
+leads.csv
+leads_log.csv
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

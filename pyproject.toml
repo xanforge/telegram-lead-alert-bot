@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegram-lead-alert-bot"
+version = "1.0.0"
+description = "Capture structured Telegram enquiries, validate and dedupe them, alert the business owner instantly, and log every lead to SQLite/CSV."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Godbless Niboro (XanForge)" }]
+keywords = ["telegram", "bot", "lead-capture", "automation", "small-business"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Communications :: Chat",
+    "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.scripts]
+telegram-lead-alert-bot = "telegram_lead_alert_bot.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/xanforge/telegram-lead-alert-bot"
+Issues = "https://github.com/xanforge/telegram-lead-alert-bot/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,6 @@
+name,contact,category,message,source
+Demo Customer A,+2348000000001,quote,"Hello, please send your price list for dispatch within Lagos.",csv
+Demo Customer B,+2348000000002,booking,"I need a rider tomorrow morning, it is urgent please.",csv
+Demo Customer C,demo.customer.c@example.com,support,"My parcel has not arrived yet, can you check the status?",csv
+Demo Customer D,@demo_customer_d,sales,"What is the price today? I am ready to pay.",csv
+Demo Customer E,+2348000000005,other,"Do you open on public holidays?",csv
