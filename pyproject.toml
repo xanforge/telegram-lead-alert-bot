@@ -9,7 +9,7 @@ description = "Capture structured Telegram enquiries, validate and dedupe them, 
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Godbless Niboro (XanForge)" }]
+authors = [{ name = "Blxkhearted Xvn (XanForge)" }]
 keywords = ["telegram", "bot", "lead-capture", "automation", "small-business"]
 classifiers = [
     "Programming Language :: Python :: 3",

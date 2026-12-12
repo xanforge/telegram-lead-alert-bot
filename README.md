@@ -262,9 +262,8 @@ I build practical automation for small businesses and professional offices:
 Want this set up for your business — your bot, your categories, live in 7 days? Two pilot slots are open at a fixed pilot price in exchange for honest feedback.
 
 - GitHub: [github.com/xanforge](https://github.com/xanforge)
-- LinkedIn: [linkedin.com/in/godbless-niboro-985562436](https://www.linkedin.com/in/godbless-niboro-985562436)
 - Email: xandamaestro@gmail.com
 
 ## License
 
-[MIT](LICENSE) © 2026 Godbless Niboro. Use it, fork it, ship it — attribution appreciated.
+[MIT](LICENSE) © 2026 Blxkhearted Xvn. Use it, fork it, ship it — attribution appreciated.
