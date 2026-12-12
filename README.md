@@ -26,6 +26,7 @@ Built with **Python 3.10+ standard library only** — zero dependencies to insta
 - 📥 **Structured intake** via Telegram (`Name: / Contact: / Category: / Message:`), with field aliases (`phone`, `email`, `type`, `details`…) and multi-line messages
 - ✅ **Validation** — email / phone / @handle contacts, category whitelist, length limits, all errors reported in one reply
 - 🔁 **Duplicate detection** — normalised contact + message hash with a database-level UNIQUE constraint
+  - Nigerian numbers normalise across formats — `0800 000 0001`, `+234 800 000 0001`, `00234 800 000 0001`, and `+234 0800 000 0001` are recognised as the same customer, so reformatting a number cannot create a duplicate lead
 - 🔔 **Priority scoring** — urgent wording ("urgent", "tomorrow", "ready to pay"…) and category raise a lead to HIGH, with the reasons shown in the alert
 - 🗄️ **SQLite storage** — single-file database, no server needed
 - 📊 **CSV import/export + daily summary + stats** — spreadsheet-ready reporting
