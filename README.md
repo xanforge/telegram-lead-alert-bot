@@ -29,7 +29,7 @@ Built with **Python 3.10+ standard library only** — zero dependencies to insta
   - Nigerian numbers normalise across formats — `0800 000 0001`, `+234 800 000 0001`, `00234 800 000 0001`, and `+234 0800 000 0001` are recognised as the same customer, so reformatting a number cannot create a duplicate lead
 - 🔔 **Priority scoring** — urgent wording ("urgent", "tomorrow", "ready to pay"…) and category raise a lead to HIGH, with the reasons shown in the alert
 - 🗄️ **SQLite storage** — single-file database, no server needed
-- 📊 **CSV import/export + daily summary + stats** — spreadsheet-ready reporting
+- 📊 **CSV import/export + daily summary + stats** — spreadsheet-ready reporting, with formula-injection-safe export (customer text starting with `=`, `+`, `-`, or `@` is neutralised so it cannot become a live formula when the owner opens the file in Excel/Sheets)
 - 🤖 **Telegram polling bot** — `/start`, `/help`, confirmations, owner alerts; token from environment only
 - 🧪 **Tested** — `unittest` suite covering validation, dedupe, priority, storage, CSV, service layer, and Telegram parsing (mocked, no network)
 - 📦 **Zero dependencies** — stdlib only (`sqlite3`, `urllib`, `csv`, `argparse`…)
@@ -179,6 +179,7 @@ See [`examples/sample_leads.csv`](examples/sample_leads.csv). Export includes `i
 
 - **Tokens live in environment variables only** — never hard-coded, never logged, never included in error messages. `.env` and `*.db` are git-ignored.
 - **Collect the minimum.** The bot asks for name, one contact route, category, and a short message. Do **not** use it to collect confidential documents, medical details, passwords, OTPs, or payment credentials.
+- **Exports are spreadsheet-safe.** Customer-supplied name/message/source cells that start with a formula character (`=`, `+`, `-`, `@`) are prefixed with an apostrophe on CSV export, so a crafted enquiry cannot turn into a live formula in Excel/Google Sheets. Validated phone contacts keep their leading `+`, so exports stay re-importable.
 - **Lead data stays yours** — a local SQLite file you control; export or delete it any time. Back it up like any business record, and respect your local data-protection obligations (e.g. Nigeria Data Protection Act, GDPR) for the personal data customers send you.
 - If a token ever leaks, revoke it immediately via @BotFather (`/revoke`) and issue a new one.
 

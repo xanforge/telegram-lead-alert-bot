@@ -93,6 +93,32 @@ class TestCsvIo(unittest.TestCase):
         self.assertEqual(rows[0]["name"], "Adaeze O.")
         self.assertEqual(rows[0]["source"], "csv")
 
+    def test_export_neutralises_spreadsheet_formulas(self):
+        # Customer text is untrusted: a name/message/source starting with a
+        # formula character must export as text, not a live spreadsheet
+        # formula, when the owner opens the CSV in Excel or Sheets.
+        self.service.intake(
+            {"name": "=Adaeze", "contact": "+2348000000001",
+             "category": "quote", "message": "=2+2 please send your price list",
+             "source": "@evil"}
+        )
+        self.service.intake(
+            {"name": "Bola", "contact": "+2348000000002",
+             "category": "sales", "message": "Please send your price list"}
+        )
+        out = self.dir / "out.csv"
+        self.assertEqual(export_csv(self.store, out), 2)
+        with open(out, newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(rows[0]["name"], "'=Adaeze")
+        self.assertEqual(rows[0]["message"], "'=2+2 please send your price list")
+        self.assertEqual(rows[0]["source"], "'@evil")
+        # Validated phone contacts keep their leading + (re-importable),
+        # and ordinary text exports exactly as stored.
+        self.assertEqual(rows[0]["contact"], "+2348000000001")
+        self.assertEqual(rows[1]["name"], "Bola")
+        self.assertEqual(rows[1]["message"], "Please send your price list")
+
     def test_import_requires_columns(self):
         source = self.dir / "bad.csv"
         source.write_text("name,message\nAdaeze,Hello there\n", encoding="utf-8")
