@@ -3,6 +3,13 @@
 The score is a transparent points system, not a black box: urgent wording
 and time-sensitive categories raise a lead to HIGH so the owner sees it
 first. Every point can be explained to the business owner.
+
+Negated urgency does not score: "not urgent", "no deadline" and "not
+ready to pay yet" are a customer explicitly telling you to relax, and
+waking the owner for them trains the owner to ignore HIGH alerts. A
+signal counts only when at least one mention of it is not negated within
+its own clause, so "not urgent, but I need it today" still scores for
+"today".
 """
 
 from __future__ import annotations
@@ -35,6 +42,39 @@ CATEGORY_POINTS = {
 
 HIGH_THRESHOLD = 3
 
+# Words that flip an urgency signal when they appear just before it in
+# the same clause ("not urgent", "no emergency", "isn't a deadline").
+NEGATORS = frozenset(
+    {
+        "not",
+        "no",
+        "never",
+        "isn't",
+        "aren't",
+        "wasn't",
+        "don't",
+        "doesn't",
+        "didn't",
+        "isnt",
+        "arent",
+        "dont",
+        "doesnt",
+    }
+)
+
+# How many words before a signal to look for a negator. Three covers
+# "it is not urgent" and "not ready to pay" without reaching across a
+# clause into an unrelated "not".
+_NEGATION_WINDOW = 3
+
+
+def _is_negated(text: str, start: int) -> bool:
+    """True if a negator appears just before ``start`` in the same clause."""
+    before = text[:start].replace("’", "'")
+    clause = re.split(r"[.!?;:,]", before)[-1]
+    words = re.findall(r"[a-z']+", clause)
+    return any(word in NEGATORS for word in words[-_NEGATION_WINDOW:])
+
 
 @dataclass(frozen=True)
 class PriorityResult:
@@ -52,7 +92,8 @@ def score_lead(category: str, message: str) -> PriorityResult:
 
     text = (message or "").lower()
     for pattern, points, reason in URGENT_SIGNALS:
-        if re.search(rf"\b(?:{pattern})\b", text):
+        matches = re.finditer(rf"\b(?:{pattern})\b", text)
+        if any(not _is_negated(text, match.start()) for match in matches):
             score += points
             reasons.append(reason)
 
