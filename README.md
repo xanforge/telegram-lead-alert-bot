@@ -263,7 +263,7 @@ I build practical automation for small businesses and professional offices:
 Want this set up for your business — your bot, your categories, live in 7 days? Two pilot slots are open at a fixed pilot price in exchange for honest feedback.
 
 - GitHub: [github.com/xanforge](https://github.com/xanforge)
-- Email: xandamaestro@gmail.com
+- Business contact: https://xanforge.github.io/contact.html
 
 ## License
 
