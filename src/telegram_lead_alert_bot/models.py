@@ -36,25 +36,14 @@ def normalize_contact(contact: str) -> str:
     """Normalise a contact for storage and duplicate detection.
 
     Emails are lower-cased. Phone-like contacts keep a leading ``+`` and
-    digits only, so ``+234 800-000-0001`` and ``+2348000000001`` match.
-    Nigerian numbers written the local way (``0800 000 0001``), with the
-    ``00`` international prefix (``00234 800 000 0001``), or with a trunk
-    ``0`` after the country code (``+234 0800 000 0001``) all normalise to
-    the same ``+234...`` form, so one customer cannot slip past duplicate
-    detection just by reformatting their number. Anything else (e.g. a
-    Telegram ``@handle``) is lower-cased and trimmed.
+    digits only, so ``+234 800-000-0000`` and ``+2348000000000`` match.
+    Anything else (e.g. a Telegram ``@handle``) is lower-cased and trimmed.
     """
     value = (contact or "").strip()
     if _EMAIL_RE.match(value):
         return value.lower()
     digits = re.sub(r"\D", "", value)
     if digits and re.fullmatch(r"\+?[\d\s\-()]+", value):
-        if not value.startswith("+") and digits.startswith("00"):
-            return "+" + digits[2:]
-        if value.startswith("+") and re.fullmatch(r"2340[789]\d{9}", digits):
-            return "+234" + digits[4:]
-        if not value.startswith("+") and re.fullmatch(r"0[789]\d{9}", digits):
-            return "+234" + digits[1:]
         return ("+" if value.startswith("+") else "") + digits
     return value.lower()
 
