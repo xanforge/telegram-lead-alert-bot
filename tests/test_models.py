@@ -38,6 +38,14 @@ class TestNormalizeContact(unittest.TestCase):
         ):
             self.assertEqual(normalize_contact(variant), expected, variant)
 
+    def test_bare_country_code_and_foreign_00_prefix(self):
+        self.assertEqual(
+            normalize_contact("234 800 000 0001"), "+2348000000001"
+        )
+        self.assertEqual(
+            normalize_contact("0044 20 7946 0958"), "+442079460958"
+        )
+
     def test_non_nigerian_local_number_untouched(self):
         # A short local number is not assumed to be Nigerian.
         self.assertEqual(normalize_contact("0800 0001"), "08000001")

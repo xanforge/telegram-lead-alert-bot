@@ -37,15 +37,38 @@ def normalize_contact(contact: str) -> str:
 
     Emails are lower-cased. Phone-like contacts keep a leading ``+`` and
     digits only, so ``+234 800-000-0000`` and ``+2348000000000`` match.
-    Anything else (e.g. a Telegram ``@handle``) is lower-cased and trimmed.
+    Nigerian numbers also match across the ways people actually write
+    them: local trunk (``0800 000 0001``), international
+    (``+234 800 000 0001``), ``00`` prefix (``00234 800 000 0001``),
+    bare country code (``234 800 000 0001``) and trunk zero kept after
+    the country code (``+234 0800 000 0001``) all become
+    ``+2348000000001``, so reformatting cannot bypass dedupe. A ``00``
+    prefix on any other country code becomes ``+``. Short local numbers
+    are left alone rather than assumed Nigerian. Anything else (e.g. a
+    Telegram ``@handle``) is lower-cased and trimmed.
     """
     value = (contact or "").strip()
     if _EMAIL_RE.match(value):
         return value.lower()
     digits = re.sub(r"\D", "", value)
     if digits and re.fullmatch(r"\+?[\d\s\-()]+", value):
-        return ("+" if value.startswith("+") else "") + digits
+        if value.startswith("+"):
+            return "+" + _drop_nigerian_trunk(digits)
+        if digits.startswith("00") and len(digits) > 2:
+            return "+" + _drop_nigerian_trunk(digits[2:])
+        if len(digits) == 11 and digits.startswith("0"):
+            return "+234" + digits[1:]
+        if len(digits) in (13, 14) and digits.startswith("234"):
+            return "+" + _drop_nigerian_trunk(digits)
+        return digits
     return value.lower()
+
+
+def _drop_nigerian_trunk(digits: str) -> str:
+    """``2340800...`` (trunk 0 kept) -> ``234800...``; others unchanged."""
+    if len(digits) == 14 and digits.startswith("2340"):
+        return "234" + digits[4:]
+    return digits
 
 
 def is_valid_contact(contact: str) -> bool:
